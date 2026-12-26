@@ -19,6 +19,40 @@
 #define RGB_SPD QK_RGB_MATRIX_SPEED_DOWN
 
 
+#include <stdlib.h>
+
+#define IDLE_MS    20000   // inactividad antes de que empiece la primera ola (20 s)
+#define WAVE_EVERY 15000   // cada cuánto se repite (15 s)
+#define WAVE_MS    2500    // lo que tarda en cruzar el teclado (2.5 s)
+#define WAVE_WIDTH 40      // ancho de la ola (el teclado mide 0 a 224)
+
+bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    if (!rgb_matrix_is_enabled()) return true;
+
+    // Quita esta línea si quieres la ola con cualquier efecto, no solo con Solid Reactive:
+    if (rgb_matrix_get_mode() != RGB_MATRIX_SOLID_REACTIVE_MULTIWIDE) return true;
+
+    uint32_t idle = last_input_activity_elapsed();
+    if (idle < IDLE_MS) return true;
+
+    uint32_t t = (idle - IDLE_MS) % WAVE_EVERY;
+    if (t >= WAVE_MS) return true;
+
+    // posición de la ola: entra por la izquierda y sale por la derecha
+    int16_t pos = (int32_t)t * (224 + 2 * WAVE_WIDTH) / WAVE_MS - WAVE_WIDTH;
+
+    for (uint8_t i = led_min; i < led_max; i++) {
+        int16_t d = abs((int16_t)g_led_config.point[i].x - pos);
+        if (d < WAVE_WIDTH) {
+            uint8_t v = 255 - (uint16_t)d * 255 / WAVE_WIDTH;
+            v = (uint16_t)v * rgb_matrix_get_val() / 255;
+            RGB c = hsv_to_rgb((HSV){rgb_matrix_get_hue(), rgb_matrix_get_sat(), v});
+            rgb_matrix_set_color(i, c.r, c.g, c.b);
+        }
+    }
+    return true;
+}
+
 enum layer_names {
     _BASE,       // 0
     _BASE_FN,    // 1
