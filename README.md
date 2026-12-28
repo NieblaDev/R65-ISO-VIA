@@ -215,6 +215,11 @@ Se usó como referencia un teclado como el de la imagen del principio.
 |                      | `Fn+AvPag`         | Tecla Fin                                 |
 | ⚙️ **Otros**            | `Fn+Shift+Esc`     | Entra al modo Bootloader                   |
 
+## Si te importa o te gusta ver animaciones en RGB
+Se añadieron dos funciones:
+- Una animación de ola después de un tiempo inactivo (15s) de usar teclado, este principalmente lo añadí en la función de 'SOLID REACTIVE MULTIWIDE' que puedes seleccionar desde https://usevia.app.
+- En la última opción llamada 'CLOSE ALL', ahí se pueden apreciar dos cosas, el teclado completamente iluminado, pero al presionar cada tecla se quita la iluminación y reaparece, y de igual forma de manera inactiva pasa una ola tipo sombra cada 15s.
+
 [^1]: @irfanjmdn 's & @iamdanielv 's original ANSI rk65 project [HERE](https://github.com/irfanjmdn/r65/tree/master) with support for VIA, Vial, SignaRGB, SnapTap!.
 [^2]: @sdk66 ’s QMK Firmware Repo, [HERE](https://github.com/hangshengkeji/qmk_firmware/tree/master/keyboards/rk).
 [^3]: @iamdanielv 's customized firmware for the ANSI r65 [HERE](https://github.com/iamdanielv/kb_rk_r65)
